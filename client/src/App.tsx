@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -5,18 +6,24 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Dashboard from "./pages/Dashboard";
-import Home from "./pages/Home";
+
+// The /home example uses Streamdown and syntax-highlighting dependencies. Keep
+// those out of the main dashboard bundle and load them only when that route is
+// opened.
+const Home = lazy(() => import("./pages/Home"));
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
-      <Route path={"/"} component={Dashboard} />
-      <Route path={"/home"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<div className="min-h-screen bg-[#f4f7fb]" aria-label="Loading page" />}>
+      <Switch>
+        <Route path={"/"} component={Dashboard} />
+        <Route path={"/home"} component={Home} />
+        <Route path={"/404"} component={NotFound} />
+        {/* Final fallback route */}
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
@@ -42,3 +49,4 @@ function App() {
 }
 
 export default App;
+
