@@ -1,6 +1,6 @@
 /**
- * 紧凑型指标卡片 - CME Group 风格
- * 白色卡片 + 深海军蓝文字 + CME 绿色强调
+ * 紧凑型指标卡片 - 现代金融产品风格
+ * 柔和圆角、轻阴影和清晰的数据层级
  */
 
 import { useState } from "react";
@@ -41,7 +41,7 @@ interface CompactIndicatorCardProps {
   alertSignal?: AlertSignal;
 }
 
-// ─── 强调色配置（CME 风格）────────────────────────────────────────────────────
+// ─── 分组强调色配置 ──────────────────────────────────────────────────────────
 const ACCENT: Record<string, { bar: string; badgeBg: string; badgeText: string; badgeBorder: string }> = {
   green:  { bar: "#00A651", badgeBg: "#E8F5EE", badgeText: "#007A3D", badgeBorder: "#B2DFCC" },
   navy:   { bar: "#1A3A5C", badgeBg: "#EEF2F7", badgeText: "#0D1F3C", badgeBorder: "#B8C8D8" },
@@ -108,33 +108,33 @@ export function CompactIndicatorCard({
       {/* ── 卡片主体 ── */}
       <div
         onClick={() => setShowDetail(true)}
-        className="relative cursor-pointer rounded overflow-hidden transition-all duration-150 active:scale-[0.99]"
+        className="relative cursor-pointer rounded-xl overflow-hidden transition-all duration-200 active:scale-[0.99]"
         style={{
           background: "#FFFFFF",
-          border: "1px solid #E0E5EC",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+          border: "1px solid #E5EBF2",
+          boxShadow: "0 3px 12px rgba(32,59,88,0.04)",
         }}
         onMouseEnter={e => {
           (e.currentTarget as HTMLElement).style.borderColor = accent.bar;
-          (e.currentTarget as HTMLElement).style.boxShadow = `0 2px 12px rgba(0,0,0,0.10), 0 0 0 1px ${accent.bar}22`;
+          (e.currentTarget as HTMLElement).style.boxShadow = `0 10px 28px rgba(32,59,88,0.11), 0 0 0 1px ${accent.bar}18`;
         }}
         onMouseLeave={e => {
-          (e.currentTarget as HTMLElement).style.borderColor = "#E0E5EC";
-          (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 3px rgba(0,0,0,0.06)";
+          (e.currentTarget as HTMLElement).style.borderColor = "#E5EBF2";
+          (e.currentTarget as HTMLElement).style.boxShadow = "0 3px 12px rgba(32,59,88,0.04)";
         }}
       >
         {/* 左侧色条 */}
         <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "4px", background: accent.bar }} />
 
         {/* 卡片内容 */}
-        <div style={{ paddingLeft: "16px", paddingRight: "12px", paddingTop: "12px", paddingBottom: "12px" }}>
+        <div style={{ paddingLeft: "17px", paddingRight: "15px", paddingTop: "15px", paddingBottom: "14px" }}>
 
           {/* 标题行 */}
           <div className="flex items-start justify-between gap-2 mb-2">
             <div className="min-w-0">
               <div
                 className="font-bold uppercase tracking-wider truncate leading-tight"
-                style={{ ...MONO, fontSize: "13px", color: "#0D1F3C", letterSpacing: "0.08em" }}
+                style={{ ...MONO, fontSize: "12px", color: "#29415F", letterSpacing: "0.065em" }}
               >
                 {shortTitle}
               </div>
@@ -145,7 +145,7 @@ export function CompactIndicatorCard({
               {alertSignal && (
                 <div className="flex flex-col items-end gap-0.5">
                   <span
-                    className="font-bold px-2 py-0.5 rounded flex-shrink-0"
+                    className="font-bold px-2 py-0.5 rounded-full flex-shrink-0"
                     style={{
                       ...MONO,
                       fontSize: "10px",
@@ -167,7 +167,7 @@ export function CompactIndicatorCard({
               )}
               {/* 风险等级徽章 */}
               <span
-                className="text-xs font-bold px-2 py-0.5 rounded flex-shrink-0"
+                className="text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0"
                 style={{ ...MONO, fontSize: "10px", letterSpacing: "0.08em", background: risk.badgeBg, color: risk.badgeText, border: `1px solid ${risk.badgeBorder}` }}
               >
                 {risk.label}
@@ -182,7 +182,7 @@ export function CompactIndicatorCard({
           <div className="flex items-baseline gap-2 mb-2">
             <span
               className="font-bold tabular-nums leading-none"
-              style={{ ...MONO, fontSize: "32px", color: "#0D1F3C" }}
+              style={{ ...MONO, fontSize: "30px", color: "#172B4D", letterSpacing: "-0.045em" }}
             >
               {currentValue}
             </span>
@@ -384,3 +384,4 @@ export function CompactIndicatorCard({
     </>
   );
 }
+
