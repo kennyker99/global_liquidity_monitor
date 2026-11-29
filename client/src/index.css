@@ -47,7 +47,7 @@
 
 /* ─── CME Group Color Palette ───────────────────────────────────────────────── */
 :root {
-  --radius: 0.25rem;
+  --radius: 0.75rem;
 
   /* CME 主色 */
   --cme-navy:        #0D1F3C;   /* 深海军蓝 hero */
@@ -131,6 +131,58 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Modern financial product dashboard surfaces */
+.dashboard-shell {
+  background: #f4f7fb;
+  color: #172b4d;
+}
+
+.dashboard-topbar {
+  border-bottom-color: #e7edf4 !important;
+  box-shadow: 0 4px 18px rgba(31, 55, 84, 0.045) !important;
+}
+
+.dashboard-hero {
+  background: linear-gradient(115deg, #ffffff 0%, #f2f7fc 68%, #eaf4f8 100%);
+  border-bottom: 1px solid #e7edf4;
+}
+
+.dashboard-summary {
+  padding: 12px 14px;
+  border: 1px solid rgba(209, 222, 235, 0.85);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 8px 24px rgba(31, 55, 84, 0.045);
+}
+
+.dashboard-stat {
+  min-width: 88px;
+  padding: 2px 8px;
+}
+
+.dashboard-tabbar {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid #e7edf4;
+}
+
+.dashboard-tabs {
+  min-height: 58px;
+}
+
+.dashboard-tab {
+  color: #66788e !important;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.dashboard-tab:hover {
+  background: #f2f6fa;
+  color: #1d4e78 !important;
+}
+
+.dashboard-content {
+  background: #f4f7fb;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -160,7 +212,7 @@ button:active {
 
 /* ─── CME Hero Banner ──────────────────────────────────────────────────────── */
 .cme-hero {
-  background: linear-gradient(135deg, #0D1F3C 0%, #1A3A5C 60%, #1E4976 100%);
+  background: linear-gradient(115deg, #ffffff 0%, #f2f7fc 68%, #eaf4f8 100%);
 }
 
 /* ─── CME 数据值颜色 ───────────────────────────────────────────────────────── */
@@ -171,13 +223,15 @@ button:active {
 /* ─── CME 卡片样式 ─────────────────────────────────────────────────────────── */
 .cme-card {
   background: #FFFFFF;
-  border: 1px solid #E0E5EC;
-  border-radius: 4px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid #E5EBF2;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(32, 59, 88, 0.035);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 .cme-card:hover {
-  border-color: #00A651;
-  box-shadow: 0 2px 12px rgba(0, 166, 81, 0.10);
+  border-color: #bfd5e7;
+  box-shadow: 0 10px 28px rgba(32, 59, 88, 0.10);
+  transform: translateY(-2px);
 }
 
 /* ─── CME 表格样式 ─────────────────────────────────────────────────────────── */
@@ -230,4 +284,7 @@ button:active {
 /* ─── 响应式 ───────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .container { @apply px-3; }
+  .dashboard-summary { width: 100%; justify-content: space-between; gap: 4px; padding: 10px 8px; }
+  .dashboard-stat { min-width: 0; padding: 2px 5px; }
 }
+

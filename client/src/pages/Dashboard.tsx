@@ -317,10 +317,10 @@ export default function Dashboard() {
   const dateStr = now.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#F0F2F5" }}>
+    <div className="dashboard-shell min-h-screen flex flex-col">
 
       {/* ─── 顶部导航栏（CME 白色导航风格）────────────────────────────────── */}
-      <header className="flex-shrink-0 sticky top-0 z-40" style={{ background: "#FFFFFF", borderBottom: "1px solid #E0E5EC", boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
+      <header className="dashboard-topbar flex-shrink-0 sticky top-0 z-40" style={{ background: "#FFFFFF", borderBottom: "1px solid #E0E5EC", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
         {/* 顶部绿色细线 */}
         <div style={{ height: "3px", background: "linear-gradient(90deg, #00A651 0%, #007A3D 100%)" }} />
 
@@ -329,7 +329,7 @@ export default function Dashboard() {
           <div className="flex items-center gap-4">
             {/* CME 风格 Logo 块 */}
             <div className="flex items-center gap-2.5">
-              <div className="flex items-center justify-center w-8 h-8 rounded" style={{ background: "#0D1F3C" }}>
+              <div className="flex items-center justify-center w-9 h-9 rounded-xl shadow-sm" style={{ background: "linear-gradient(145deg, #173A67, #255B91)" }}>
                 <span className="text-white font-bold text-xs" style={{ fontFamily: "'IBM Plex Mono', monospace", letterSpacing: "0.05em" }}>GL</span>
               </div>
               <div>
@@ -367,7 +367,7 @@ export default function Dashboard() {
             <button
               onClick={() => { setIsRefreshing(true); refreshMutation.mutateAsync(); }}
               disabled={isRefreshing}
-              className="flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-widest uppercase rounded transition-all duration-150 disabled:opacity-60"
+              className="flex items-center gap-2 px-4 py-2.5 text-xs font-bold tracking-widest uppercase rounded-xl transition-all duration-150 disabled:opacity-60 shadow-sm"
               style={{
                 background: isRefreshing ? "#E8F5EE" : "#00A651",
                 color: isRefreshing ? "#007A3D" : "#FFFFFF",
@@ -384,21 +384,21 @@ export default function Dashboard() {
       </header>
 
       {/* ─── Hero Banner（CME 深海军蓝风格）────────────────────────────────── */}
-      <div className="cme-hero px-6 py-5">
+      <div className="cme-hero dashboard-hero px-6 py-6 md:px-8">
         <div className="flex items-end justify-between flex-wrap gap-4">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "#7AAFD4", fontFamily: "'IBM Plex Mono', monospace" }}>
+            <div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "#3977AC", fontFamily: "'IBM Plex Mono', monospace" }}>
               US LIQUIDITY DASHBOARD
             </div>
-            <h1 className="text-2xl font-bold text-white leading-tight" style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "0.02em" }}>
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight" style={{ color: "#172B4D", fontFamily: "'Inter', sans-serif", letterSpacing: "-0.03em" }}>
               Global Liquidity Monitor
             </h1>
-            <p className="text-sm mt-1" style={{ color: "#A8C4D8" }}>
+            <p className="text-sm mt-2" style={{ color: "#62748A" }}>
               Federal Reserve liquidity indicators · COMEX precious metals futures data
             </p>
           </div>
           {/* 摘要数据行 */}
-          <div className="flex items-center gap-6 flex-wrap">
+          <div className="dashboard-summary flex items-center gap-3 md:gap-5 flex-wrap">
             <HeroStat label="INDICATORS" value={indicators ? String(indicators.length + 8) : "17"} />
             <HeroStat label="DATA SOURCES" value="2" />
             <HeroStat label="LAST UPDATE" value={now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false })} />
@@ -408,17 +408,17 @@ export default function Dashboard() {
       </div>
 
       {/* ─── Tab 导航栏 ──────────────────────────────────────────────────────── */}
-      <div style={{ background: "#FFFFFF", borderBottom: "1px solid #E0E5EC" }}>
-        <div className="px-6 flex items-center gap-0">
+      <div className="dashboard-tabbar">
+        <div className="dashboard-tabs px-5 md:px-8 flex items-center gap-2 overflow-x-auto">
           {GROUPS.map(({ label, labelCN, accent }) => (
             <div
               key={label}
-              className="px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-default"
+              className="dashboard-tab px-4 py-2.5 text-xs font-bold uppercase tracking-wider cursor-default whitespace-nowrap rounded-xl"
               style={{
                 fontFamily: "'IBM Plex Mono', monospace",
                 letterSpacing: "0.10em",
                 color: "#0D1F3C",
-                borderBottom: `3px solid ${accent === "green" ? "#00A651" : accent === "navy" ? "#1A3A5C" : accent === "gold" ? "#C8960C" : "#7A8A9A"}`,
+                borderBottom: `2px solid ${accent === "green" ? "#00A651" : accent === "navy" ? "#1A3A5C" : accent === "gold" ? "#C8960C" : "#7A8A9A"}`,
               }}
             >
               {label}
@@ -428,7 +428,7 @@ export default function Dashboard() {
       </div>
 
       {/* ─── 主内容区 ────────────────────────────────────────────────────────── */}
-      <main className="flex-1 px-4 py-4 overflow-auto">
+      <main className="dashboard-content flex-1 px-4 md:px-6 py-6 overflow-auto">
         {isLoading ? (
           <div className="h-64 flex flex-col items-center justify-center gap-4">
             <Spinner className="h-8 w-8" style={{ color: "#00A651" } as any} />
@@ -437,7 +437,7 @@ export default function Dashboard() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-5">
             {/* ── FRED 数据列 ── */}
             {GROUPS.filter(g => g.key === "货币市场利率" || g.key === "流动性工具").map(({ key, label, labelCN, accent }, colIdx) => {
               const items = grouped[key] ?? [];
@@ -617,9 +617,9 @@ export default function Dashboard() {
 // ─── Hero 摘要数据项 ──────────────────────────────────────────────────────────
 function HeroStat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className="flex flex-col items-end">
-      <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#7AAFD4", fontFamily: "'IBM Plex Mono', monospace" }}>{label}</span>
-      <span className="text-lg font-bold tabular-nums" style={{ color: highlight ? "#00C060" : "#FFFFFF", fontFamily: "'IBM Plex Mono', monospace" }}>{value}</span>
+    <div className="dashboard-stat flex flex-col items-start">
+      <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: "#72849A", fontFamily: "'IBM Plex Mono', monospace" }}>{label}</span>
+      <span className="text-base font-bold tabular-nums" style={{ color: highlight ? "#07855A" : "#172B4D", fontFamily: "'IBM Plex Mono', monospace" }}>{value}</span>
     </div>
   );
 }
@@ -663,3 +663,4 @@ function GroupHeader({ label, labelCN, accent, count }: { label: string; labelCN
     </div>
   );
 }
+
